@@ -1,0 +1,55 @@
+```mermaid
+erDiagram
+    PRODUCTS ||--o{ REVIEWS : has
+    PRODUCTS ||--o{ PRODUCT_IMAGES : has
+    CATEGORIES ||--o{ PRODUCTS : contains
+
+    CATEGORIES {
+        text slug PK
+        text name
+        text url
+    }
+
+    PRODUCTS {
+        integer id PK
+        text title
+        text description
+        text category_slug FK
+        numeric price
+        numeric discount_percentage
+        numeric rating
+        integer stock
+        text[] tags
+        text brand
+        text sku UK
+        numeric weight
+        jsonb dimensions
+        text warranty_information
+        text shipping_information
+        text availability_status
+        text return_policy
+        integer minimum_order_quantity
+        jsonb meta
+        text[] images
+        text thumbnail
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    REVIEWS {
+        bigserial id PK
+        integer product_id FK
+        integer rating
+        text comment
+        timestamptz date
+        text reviewer_name
+        text reviewer_email
+    }
+
+    PRODUCT_IMAGES {
+        bigserial id PK
+        integer product_id FK
+        text url
+        integer sort_order
+    }
+```
